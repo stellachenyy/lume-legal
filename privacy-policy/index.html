@@ -47,7 +47,7 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="subtitle">Lume — AI Health from Tongue Analysis<br>Effective date: February 27, 2026 &middot; Last updated: October 21, 2026</p>
+<p class="subtitle">Lume — AI Health from Tongue Analysis<br>Effective date: February 27, 2026 &middot; Last updated: November 22, 2026</p>
 
 <p>Lume ("we", "us", "our") is an iOS application developed by an independent developer. This policy explains what data we collect, why, how we protect it, and your rights.</p>
 
@@ -69,7 +69,7 @@
 </ul>
 
 <h3>1.3 Account Information</h3>
-<p>To use Lume you sign in with Apple or Google. We receive:</p>
+<p>Your first reading does not need an account (see Section 1.10). To save it and keep using Lume, you sign in with Apple or Google. We receive:</p>
 <ul>
   <li><strong>A provider-scoped identifier</strong> (e.g., Apple's "sub" claim) — this is your account ID.</li>
   <li><strong>Email address</strong> (optional — Apple lets you hide it). Used only to display in your settings; we do not send marketing emails.</li>
@@ -89,12 +89,40 @@
 <h3>1.7 Your Goal (optional)</h3>
 <p>If you choose a goal in the app (for example, better sleep), it is stored on your device and sent with a summary of your latest analysis to Google to suggest one small step for the day. It is never sent with your tongue photo.</p>
 
+<h3>1.8 Health Profile (optional)</h3>
+<p>You can tell Lume about things that should change its advice: a life stage (trying to conceive, pregnant, or breastfeeding), health conditions (for example, diabetes or high blood pressure), food allergies, dietary choices (for example, vegetarian or halal), and whether you take blood thinners or other daily prescription medicine. This is your health profile. It is optional, and:</p>
+<ul>
+  <li>You add it yourself in Settings &rarr; Health profile, or by confirming a suggestion in the Spirits Lounge chat. If you mention something like this about yourself in chat, Lume shows a card asking whether to save it; nothing is saved unless you tap Save. Lume never asks about your health on its own.</li>
+  <li>It is stored only on your device.</li>
+  <li>It is sent through Lume's server and OpenRouter to Google with your health analysis, daily step, weekly summary, welcome message, and Spirits Lounge chat requests, so that suggestions avoid foods, herbs, acupressure points, and activities that may not suit you.</li>
+  <li>Our server removes it from the analysis job payload before storing that payload (see Section 5), and does not store it anywhere else. Your analysis results may still reflect it — for example, advice adjusted for pregnancy — and those results are synced like any other analysis (Section 1.2).</li>
+</ul>
+
+<h3>1.9 Chat Messages and Chat Memory</h3>
+<p>When you use the Spirits Lounge chat, your messages are sent through Lume's server and OpenRouter to Google to generate replies. Lume keeps your conversation and a short list of things you have mentioned (for example, "drinks coffee every morning") on your device as Chat Memory. Our server does not store chat messages or Chat Memory. Your most recent Chat Memory notes (up to 30) are sent with your health analysis, daily step, weekly summary, and welcome message requests so suggestions fit your habits; they are treated as unconfirmed hints, not facts. You can view and delete individual notes, or clear them all, in Settings &rarr; Chat Memory.</p>
+
+<h3>1.10 Your First Reading Without an Account</h3>
+<p>You can take one reading before you sign in. For that reading:</p>
+<ul>
+  <li><strong>A random device identifier.</strong> The app creates a random identifier and keeps it in the iOS Keychain on your device. It is not your advertising identifier (IDFA) and is not taken from your device's hardware. Our server stores only a one-way hash of it, and uses it to offer one free reading per device and to move that reading into your account when you sign in.</li>
+  <li><strong>The reading.</strong> Your photo is handled as described in Section 1.1, and the reading is stored on your device. Until you sign in it is not synced to our server as part of a history. Under the hashed identifier the server keeps only what it keeps for any analysis request: the job record without the photo (Section 6), a usage entry (Section 1.5), app metadata (Section 1.4), and the time you accepted the data &amp; privacy notice.</li>
+  <li><strong>If you sign in</strong>, these records become part of your account, and the hashed identifier is kept with your account ID so the same device is not offered another free reading. That link is removed if you delete your account.</li>
+  <li><strong>If you do not sign in</strong>, these records are deleted after 30 days without use. The hashed identifier itself is kept, with the dates it was first seen and removed and whether the free reading was used, so that the free reading is offered once per device.</li>
+</ul>
+
+<h3>1.11 Usage Analytics, Ad Measurement, and Crash Reports</h3>
+<p>The app includes three third-party tools that tell us how Lume is used and where it fails. None of them receives your tongue photos, your chat messages, your goal, or the content of your health profile. Your readings are not sent to them either, with one narrow exception described under usage analytics.</p>
+<ul>
+  <li><strong>Usage analytics (TelemetryDeck).</strong> The app records which screens and features are used (for example, that a scan was started, a reading was viewed, or a paywall was shown). Each event comes with details of the app and device: app version, device model, iOS version, screen size, time zone, language and region, display and accessibility settings (such as text size and dark mode), whether you are on the free or Pro plan, and usage counts kept on the device (such as the date of first use and the number of sessions). It also carries a device identifier that is salted and hashed on your device before it is sent, and hashed again on TelemetryDeck's servers; it is not your account ID or your advertising identifier. Most events carry nothing more, or a count or a yes/no value (for example, how many items a health profile has and whether a life stage is set, never which). When you start or cancel a purchase, the event names the subscription you picked (monthly or annual). A few carry a short technical detail that helps us find problems: an error message, the reason a photo could not be used (for example, that it was too dark), or the first and last eight characters of an AI reply that arrived in an unexpected format. From a reading itself, the only details sent are the kind of recipe it suggested (for example, a tea) and, when a new recipe repeats a recent one, the name of the repeated ingredient.</li>
+  <li><strong>Ad measurement (Meta).</strong> To learn which of our ads bring people who use Lume, the Meta SDK in the app sends Meta a small set of events: the app was installed or opened, an account was created (and whether with Apple or Google), the home screen, a reading, or a recipe was viewed, a scan was started or a photo was taken, and a subscription was purchased (with the plan, its price, and the currency). With these events Meta receives device information: device identifiers, device attributes (such as model, screen size, iOS version, and app version), and network information (such as mobile operator, language, time zone, and IP address). The app never asks for permission to track you, so your advertising identifier (IDFA) is not available to it.</li>
+  <li><strong>Crash and error reports (Sentry).</strong> When the app crashes, freezes, hits an unexpected error, or gets an error back from our server, a report is sent with the technical details of the failure, a short log of what the app did just before (screens opened and the web addresses of the requests it made, not their content), and the state of the app and device (such as app version, device model, iOS version, memory, battery level, language, and time zone). The report carries your account ID if you are signed in, and otherwise a random identifier for the installation. Sentry also notes the city and country a report came from, which it works out from the IP address; the IP address itself is not kept with the report. Performance timings (how long a reading took, and a sample of other operations) are sent the same way. Our server reports its own errors to Sentry with the account ID of the request that failed (or the hashed device identifier, for a first reading without an account), and without request headers, request bodies, or IP addresses.</li>
+</ul>
+
 <h2>2. Data We Do Not Collect</h2>
 <ul>
-  <li>Location data</li>
+  <li>Precise location — the app never asks for location access. Crash reports note an approximate city and country (Section 1.11)</li>
   <li>Contacts or address book</li>
-  <li>Advertising identifier (IDFA) — we do not use ad tracking</li>
-  <li>Third-party analytics (no Firebase, Mixpanel, Segment, or similar SDKs)</li>
+  <li>Advertising identifier (IDFA) — the app never asks for permission to track you</li>
   <li>Browsing history</li>
 </ul>
 
@@ -104,13 +132,15 @@
     <tr><th>Purpose</th><th>Data used</th></tr>
   </thead>
   <tbody>
-    <tr><td>Generate tongue health analysis</td><td>Tongue photo, analysis history (for trend context)</td></tr>
-    <tr><td>Personalized chat and topic gating (Spirits Lounge)</td><td>Text prompts, recent analysis summaries and history</td></tr>
-    <tr><td>Personalized welcome messages</td><td>Analysis summaries and history</td></tr>
-    <tr><td>Weekly health summary</td><td>Past 7 days of analysis records</td></tr>
-    <tr><td>Enforce usage quotas</td><td>Account ID, timestamps</td></tr>
+    <tr><td>Generate tongue health analysis</td><td>Tongue photo, analysis history (for trend context), health profile and Chat Memory (if any)</td></tr>
+    <tr><td>Personalized chat and topic gating (Spirits Lounge)</td><td>Text prompts, recent analysis summaries and history, Chat Memory, health profile (if any)</td></tr>
+    <tr><td>Suggest a daily step</td><td>Latest analysis summary, goal, health profile and Chat Memory (if any)</td></tr>
+    <tr><td>Personalized welcome messages</td><td>Analysis summaries and history, health profile and Chat Memory (if any)</td></tr>
+    <tr><td>Weekly health summary</td><td>Past 7 days of analysis records, health profile and Chat Memory (if any)</td></tr>
+    <tr><td>Enforce usage quotas</td><td>Account ID (or the hashed device identifier, for a first reading without an account), timestamps</td></tr>
     <tr><td>Manage subscriptions</td><td>Account ID, RevenueCat entitlement status</td></tr>
-    <tr><td>Debug and improve the app</td><td>App metadata (version, OS); server error logs (redacted)</td></tr>
+    <tr><td>Debug and improve the app</td><td>App metadata (version, OS); server error logs (redacted); usage events and crash reports (Section 1.11)</td></tr>
+    <tr><td>Measure our advertising</td><td>The app events sent to Meta (Section 1.11)</td></tr>
   </tbody>
 </table>
 
@@ -123,12 +153,12 @@
   <tbody>
     <tr>
       <td>OpenRouter</td>
-      <td>Tongue photos, health-analysis context, and text prompts routed to the applicable AI provider</td>
+      <td>Tongue photos, health-analysis context, text prompts, and your health profile and Chat Memory (if any), routed to the applicable AI provider</td>
       <td><a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">openrouter.ai/privacy</a></td>
     </tr>
     <tr>
       <td>Google</td>
-      <td>Tongue photos for validation and health analysis in current and new app builds; text prompts, analysis summaries, and relevant history for Spirits Lounge chat and topic gating, personalized welcome messages, and weekly summaries</td>
+      <td>Tongue photos for validation and health analysis in current and new app builds; text prompts, analysis summaries, and relevant history for Spirits Lounge chat and topic gating, personalized welcome messages, daily steps, and weekly summaries; your health profile and Chat Memory (if any) with these requests</td>
       <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
     </tr>
     <tr>
@@ -157,6 +187,21 @@
       <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
     </tr>
     <tr>
+      <td>TelemetryDeck (usage analytics)</td>
+      <td>Usage events with a hashed device identifier and details of the app, device, and settings (Section 1.11)</td>
+      <td><a href="https://telemetrydeck.com/privacy/" target="_blank" rel="noopener">telemetrydeck.com/privacy</a></td>
+    </tr>
+    <tr>
+      <td>Meta (ad measurement)</td>
+      <td>A small set of app events with device identifiers, device attributes, and network information, including IP address; no advertising identifier (Section 1.11)</td>
+      <td><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">facebook.com/privacy/policy</a></td>
+    </tr>
+    <tr>
+      <td>Sentry (crash and error reports)</td>
+      <td>Crash and error reports and performance timings, with app and device details, an approximate city and country, and your account ID if you are signed in (Section 1.11)</td>
+      <td><a href="https://sentry.io/privacy/" target="_blank" rel="noopener">sentry.io/privacy</a></td>
+    </tr>
+    <tr>
       <td>Fly.io (server hosting)</td>
       <td>Infrastructure provider — processes requests</td>
       <td><a href="https://fly.io/legal/privacy-policy/" target="_blank" rel="noopener">fly.io/legal/privacy-policy</a></td>
@@ -168,8 +213,8 @@
 
 <h2>5. Data Storage &amp; Security</h2>
 <ul>
-  <li><strong>On your device</strong>: Analysis files and photos are stored with iOS "Complete" file protection (encrypted at rest, inaccessible when device is locked). Authentication tokens are stored in the iOS Keychain.</li>
-  <li><strong>On our server</strong>: Structured analysis records and asynchronous AI job request payloads are stored in an encrypted-at-rest database hosted on Fly.io. API keys and secrets are stored as environment variables, never in source code.</li>
+  <li><strong>On your device</strong>: Analysis files and photos are stored with iOS "Complete" file protection (encrypted at rest, inaccessible when device is locked). Authentication tokens, and the random device identifier used for a first reading without an account (Section 1.10), are stored in the iOS Keychain.</li>
+  <li><strong>On our server</strong>: Structured analysis records and asynchronous AI job request payloads are stored in an encrypted-at-rest database hosted on Fly.io. Your health profile and Chat Memory notes are removed from job payloads before they are stored. API keys and secrets are stored as environment variables, never in source code.</li>
   <li><strong>Server logs</strong>: API keys and authentication tokens are automatically redacted from logs. Account identifiers are truncated. Health analysis content is never logged.</li>
 </ul>
 
@@ -179,13 +224,17 @@
   <li><strong>Asynchronous AI jobs</strong>: Job records (never the photo) are kept for up to 90 days and are then deleted.</li>
   <li><strong>Account deletion</strong>: When you delete your account (Settings → Delete Account), all sessions are revoked immediately and ordinary account and structured analysis data are removed. Retained asynchronous job payloads are subject to the separate job-retention period above and may remain until they expire.</li>
   <li><strong>Session tokens</strong>: Expire after 30 days automatically.</li>
+  <li><strong>First reading without an account</strong>: If you never sign in, the server records of that reading are deleted after 30 days without use. The hashed device identifier is kept as described in Section 1.10.</li>
 </ul>
 
 <h2>7. Your Rights &amp; Controls</h2>
 <ul>
   <li><strong>Delete individual records</strong>: Swipe to delete any analysis from your history.</li>
   <li><strong>Delete your account</strong>: Available in Settings. Removes ordinary account and structured analysis data; retained asynchronous job payloads expire separately as described in Section 6.</li>
-  <li><strong>Sign out</strong>: Revokes your current session and clears local credentials.</li>
+  <li><strong>First reading without an account</strong>: Sign in to keep it; it then follows your account's controls above. If you do not sign in, its server records are deleted as described in Section 6.</li>
+  <li><strong>Health profile</strong>: View, change, or clear it at any time in Settings &rarr; Health profile.</li>
+  <li><strong>Chat Memory</strong>: View and delete individual notes, or clear them all, in Settings &rarr; Chat Memory.</li>
+  <li><strong>Sign out</strong>: Revokes your current session and clears local credentials. Signing out or deleting your account also removes your health profile, chat conversation, and Chat Memory from the device.</li>
   <li><strong>Camera access</strong>: You can revoke camera permission at any time in iOS Settings. The app will still work for viewing past analyses.</li>
 </ul>
 <p>If you are in the European Economic Area (EEA), you also have the right to access, rectify, port, or erase your personal data under the GDPR. If you are a California resident, you have rights under the CCPA. To exercise any of these rights, contact us at the email below.</p>
